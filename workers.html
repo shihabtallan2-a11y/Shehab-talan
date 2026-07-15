@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="ar">
-<head><meta charset="UTF-8"><title>إدارة العمال</title><link rel="stylesheet" href="style.css"></head>
-<body>
-  <div class="sidebar">
-    <div class="logo"><h1>شركة شهاب طلان</h1><p>المهندس شهاب معمر طلان</p></div>
-    <a href="index.html" class="nav-link">🏠 لوحة التحكم</a>
-    <a href="employees.html" class="nav-link">👨‍💼 الموظفين</a>
-    <a href="workers.html" class="nav-link active">👷 العمال</a>
-    <a href="delegates.html" class="nav-link">🚚 المندوبين</a>
-    <a href="products.html" class="nav-link">📦 المنتجات</a>
-    <a href="finance.html" class="nav-link">💰 المالية</a>
-    <a href="settings.html" class="nav-link">⚙️ الإعدادات</a>
-  </div>
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8"><title>العمال</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="sidebar"><div class="logo"><h1>شركة شهاب طلان</h1></div>
+<a href="index.html" class="nav-link">🏠 لوحة التحكم</a><a href="employees.html" class="nav-link">👨‍💼 الموظفين</a>
+<a href="workers.html" class="nav-link active">👷 العمال</a><a href="delegates.html" class="nav-link">🚚 المندوبين</a>
+<a href="products.html" class="nav-link">📦 المنتجات</a><a href="finance.html" class="nav-link">💰 المالية</a>
+<a href="settings.html" class="nav-link">⚙️ الإعدادات</a></div>
+<div class="main"><div class="header"><h2>إدارة العمال</h2><button class="btn" onclick="openModal('work')">+ إضافة عامل</button></div>
+<div class="table-box"><table id="workTable"><tr><th>م</th><th>اسم العامل</th><th>الموقع</th><th>المهمة</th><th>الراتب اليومي</th></tr></table></div></div>
 
-  <div class="main">
-    <div class="header"><h2>إدارة العمال</h2><button class="btn">+ إضافة عامل</button></div>
-    <div class="table-box">
-      <table>
-        <tr><th>م</th><th>اسم العامل</th><th>الموقع</th><th>المهمة الحالية</th><th>تقييم الأداء</th><th>الحالة</th></tr>
-        <tr><td>1</td><td>محمد حسن</td><td>مصنع 1</td><td>تشغيل المكائن</td><td>ممتاز</td><td><span class="badge green">في العمل</span></td></tr>
-        <tr><td>2</td><td>يوسف عبدالله</td><td>مستودع 2</td><td>تحميل وتنزيل</td><td>جيد جدا</td><td><span class="badge green">في العمل</span></td></tr>
-        <tr><td>3</td><td>علي صالح</td><td>مصنع 1</td><td>صيانة</td><td>جيد</td><td><span class="badge orange">إجازة</span></td></tr>
-      </table>
-    </div>
-  </div>
-</body>
-</html>
+<div id="workModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('work')">&times;</span>
+<h3 style="color:var(--gold)">إضافة عامل جديد</h3><form id="workForm">
+<label>اسم العامل</label><input type="text" id="workName" required>
+<label>رقم الجوال</label><input type="tel" id="workPhone" required>
+<label>الموقع</label><input type="text" id="workLocation" required>
+<label>المهمة</label><input type="text" id="workJob" required>
+<label>الراتب اليومي</label><input type="number" id="workSalary" required>
+<button class="btn">حفظ</button></form></div></div>
+<script>
+let workCount=1;
+document.getElementById('workForm').onsubmit=function(e){e.preventDefault();
+let row=`<tr><td>${workCount++}</td><td>${workName.value}</td><td>${workLocation.value}</td><td>${workJob.value}</td><td>${workSalary.value} ر.س</td></tr>`;
+workTable.innerHTML+=row; closeModal('work'); this.reset(); alert('تمت الإضافة');}
+</script></body></html>
